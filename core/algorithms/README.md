@@ -2,7 +2,7 @@
 
 Implementaciones de la [Fase 1 — Algoritmos Puros](https://yorche3.github.io/programming_languages/ROADMAP/#fase-1--algoritmos-puros--algorithms-pure-) en **Gleam**, compilado al runtime de Erlang (**BEAM**): ordenamientos elementales, estructuras de datos propias, ordenamientos óptimos y distribuidos, y búsqueda.
 
-Los módulos de esta fase trabajan con datos **inmutables**: `naive_sort` sobre listas (`List(Int)`) y `data_structures_basics` sobre sus propios tipos (`Node`, `LinkedList`, `Stack`, `Queue`). Ninguna función muta lo que recibe: todas devuelven el valor nuevo.
+Los módulos de esta fase trabajan con datos **inmutables**: `naive_sort` sobre listas (`List(Int)`), `data_structures_basics` sobre sus propios tipos (`Node`, `LinkedList`, `Stack`, `Queue`) y `data_structures_advanced` sobre tipos algebraicos recursivos (`TreeNode`, `BinaryTree`, `GraphNode`, `Graph`). Ninguna función muta lo que recibe: todas devuelven el valor nuevo.
 
 ---
 
@@ -12,6 +12,7 @@ Los módulos de esta fase trabajan con datos **inmutables**: `naive_sort` sobre 
 |--------|---------------|---------|:-----:|:------:|
 | [`naive_sort/`](naive_sort/) | [05_Naive_Sort](https://yorche3.github.io/programming_languages/core/algorithms/05_Naive_Sort/) | `gleam test` + `gleeunit` | 3 | ✅ |
 | [`data_structures_basics/`](data_structures_basics/) | [06_Data_Structures_Basics](https://yorche3.github.io/programming_languages/core/algorithms/06_Data_Structures_Basics/) | `gleam test` + `gleeunit` | 4 | ✅ |
+| [`data_structures_advanced/`](data_structures_advanced/) | [07_Data_Structures_Advanced](https://yorche3.github.io/programming_languages/core/algorithms/07_Data_Structures_Advanced/) | `gleam test` + `gleeunit` | 24 | ✅ |
 
 ---
 
@@ -27,13 +28,21 @@ algorithms/
 │   ├── test/
 │   │   └── naive_sort_test.gleam # Entry point de gleeunit + 3 tests
 │   └── README.md
-└── data_structures_basics/       # 06_Data_Structures_Basics
+├── data_structures_basics/       # 06_Data_Structures_Basics
+│   ├── gleam.toml
+│   ├── manifest.toml
+│   ├── src/
+│   │   └── data_structures_basics.gleam      # Node, LinkedList, Stack, Queue
+│   ├── test/
+│   │   └── data_structures_basics_test.gleam # Entry point de gleeunit + 4 tests
+│   └── README.md
+└── data_structures_advanced/     # 07_Data_Structures_Advanced
     ├── gleam.toml
     ├── manifest.toml
     ├── src/
-    │   └── data_structures_basics.gleam      # Node, LinkedList, Stack, Queue
+    │   └── data_structures_advanced.gleam      # TreeNode, BinaryTree, GraphNode, Graph
     ├── test/
-    │   └── data_structures_basics_test.gleam # Entry point de gleeunit + 4 tests
+    │   └── data_structures_advanced_test.gleam # Entry point de gleeunit + 24 tests
     └── README.md
 ```
 
@@ -67,6 +76,11 @@ gleam test
 
 # Data Structures Basics Tests
 cd data_structures_basics
+gleam build
+gleam test
+
+# Data Structures Advanced Tests
+cd data_structures_advanced
 gleam build
 gleam test
 ```
