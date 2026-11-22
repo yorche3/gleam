@@ -219,12 +219,20 @@ pub fn graph_add_vertex(graph: Graph, label: Int) -> Graph {
   }
 }
 
+/// Recorrido manual de la adyacencia: compara elemento a elemento.
+fn has_neighbor(label: Int, neighbors: List(Int)) -> Bool {
+  case neighbors {
+    [] -> False
+    [head, ..tail] -> label == head || has_neighbor(label, tail)
+  }
+}
+
 /// Añade la arista `u -> v`: `#(False, mismo grafo)` si falta un extremo.
 pub fn graph_add_edge(graph: Graph, u: Int, v: Int) -> #(Bool, Graph) {
   let Graph(vertices, vertex_count, edge_count) = graph
   case find_vertex(u, vertices), find_vertex(v, vertices) {
     Some(u_node), Some(_) ->
-      case list.contains(graph_node_neighbors(u_node), v) {
+      case has_neighbor(v, graph_node_neighbors(u_node)) {
         True -> #(True, graph)
         False -> {
           let neighbors = insert_sorted(graph_node_neighbors(u_node), v)
@@ -245,7 +253,7 @@ pub fn graph_add_edge(graph: Graph, u: Int, v: Int) -> #(Bool, Graph) {
 pub fn graph_has_edge(graph: Graph, u: Int, v: Int) -> Bool {
   let Graph(vertices, _, _) = graph
   case find_vertex(u, vertices), find_vertex(v, vertices) {
-    Some(u_node), Some(_) -> list.contains(graph_node_neighbors(u_node), v)
+    Some(u_node), Some(_) -> has_neighbor(v, graph_node_neighbors(u_node))
     _, _ -> False
   }
 }
