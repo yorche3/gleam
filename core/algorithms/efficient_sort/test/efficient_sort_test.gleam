@@ -141,12 +141,7 @@ pub fn heap_extract_step_test() {
     let assert Some(built) = efficient_sort.heap_build(Some(standard_input))
     let _ =
       list.fold(
-        list.reverse(int.range(
-          from: size + 1,
-          to: 1,
-          with: [],
-          run: list.prepend,
-        )),
+        list.reverse(int.range(from: size, to: 1, with: [], run: list.prepend)),
         built,
         fn(current, active) {
           let step_name = name <> " at active " <> int.to_string(active)
@@ -309,4 +304,38 @@ pub fn rb_insert_persistence_test() {
   let _ = efficient_sort.rb_insert(one, 2)
   assert efficient_sort.rb_to_sequence(one) == [1]
     as "rb_insert should not alter the previous tree"
+}
+
+pub fn rb_insert_shapes_test() {
+  let insert_all = fn(values) {
+    list.fold(values, efficient_sort.rb_empty(), efficient_sort.rb_insert)
+  }
+
+  let assert Some(root) = efficient_sort.rb_root(insert_all([1, 2]))
+  assert root.key == 2 as "a left rotation should make 2 the root of [1, 2]"
+  assert root.color == Black as "the root should be black after a left rotation"
+  assert root.right == None as "a left rotation should leave no right child"
+  let assert Some(left) = root.left
+  assert left.key == 1 as "a left rotation should leave 1 as the left child"
+  assert left.color == Red
+    as "the left child should be red after a left rotation"
+
+  let assert Some(root_321) = efficient_sort.rb_root(insert_all([3, 2, 1]))
+  assert root_321.key == 2
+    as "a right rotation should make 2 the root of [3, 2, 1]"
+
+  let assert Some(root_312) = efficient_sort.rb_root(insert_all([3, 1, 2]))
+  assert root_312.key == 2
+    as "combined rotations should make 2 the root of [3, 1, 2]"
+
+  let assert Some(counted) = efficient_sort.rb_root(insert_all([2, 2, 1, 3, 2]))
+  assert counted.key == 2 as "inserting duplicates should keep 2 as the root"
+  assert counted.count == 3 as "inserting 2 three times should count 3"
+}
+
+pub fn heap_build_edges_test() {
+  assert efficient_sort.heap_build(Some([])) == Some([])
+    as "heap_build should keep the empty sequence present"
+  assert efficient_sort.heap_build(Some([7])) == Some([7])
+    as "heap_build should keep a singleton sequence"
 }
